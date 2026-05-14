@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EQUIPMENT SYSTEM</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-main: #F4F6FA;
+    --bg-page: #FFFFFF;
+    --bg-section: #F1F5F9;
+    --bd-section: #E2E8F0;
+    --bd-warn: #FCD34D;
+    --bg-warn: #FFFBEB;
+    --tx-dark: #0F172A;
+    --tx-mid: #334155;
+    --tx-muted: #64748B;
+    --tx-warn: #92400E;
+    --font: 'Sarabun', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg-main);
+    color: var(--tx-dark);
+    min-height: 100vh;
+  }
+
+  /* ── MAIN PAGE ── */
+  #main-page { display: block; }
+  #detail-page { display: none; }
+
+  .header-bar {
+    background: #1E293B;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .header-bar h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.05em;
+    font-family: var(--mono);
+  }
+
+  .subtitle {
+    text-align: center;
+    color: var(--tx-muted);
+    font-size: 1rem;
+    margin: 28px 0 16px;
+  }
+
+  .cards-container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+
+  .card {
+    background: white;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+  }
+  .card-left-bar {
+    width: 5px;
+    flex-shrink: 0;
+  }
+  .card-icon-wrap {
+    width: 60px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+  }
+  .card-text {
+    flex: 1;
+    padding: 14px 16px;
+  }
+  .card-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .card-type {
+    font-size: 0.82rem;
+    color: var(--tx-muted);
+  }
+  .card-arrow {
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    transition: transform 0.2s;
+  }
+  .card:hover .card-arrow {
+    transform: translateX(4px);
+  }
+
+  .footer {
+    text-align: center;
+    color: #CBD5E1;
+    font-size: 0.8rem;
+    padding: 20px;
+    border-top: 1px solid #E2E8F0;
+    background: white;
+  }
+
+  /* ── DETAIL PAGE ── */
+  .top-bar {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 12px;
+  }
+  .back-btn {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    font-family: var(--font);
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .back-btn:hover { background: rgba(255,255,255,0.28); }
+  .top-bar-title {
+    color: white;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .detail-body {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 0 40px;
+  }
+
+  .hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 24px;
+  }
+  .hero-img-wrap {
+    width: 120px;
+    height: 120px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    margin-right: 24px;
+    flex-shrink: 0;
+  }
+  .hero-info { flex: 1; }
+  .hero-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .type-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--bd-section);
+    margin: 0 24px;
+  }
+
+  .sections-wrap { padding: 16px 24px 0; }
+
+  .section-card {
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    border: 1px solid var(--bd-section);
+    display: flex;
+  }
+  .section-accent-bar {
+    width: 4px;
+    flex-shrink: 0;
+  }
+  .section-content {
+    background: var(--bg-section);
+    padding: 14px 18px;
+    flex: 1;
+  }
+  .section-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--tx-dark);
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--bd-section);
+  }
+  .section-body {
+    font-size: 0.92rem;
+    color: var(--tx-mid);
+    line-height: 1.75;
+    white-space: pre-line;
+  }
+
+  .warning-strip {
+    margin: 8px 24px 0;
+    border: 1px solid var(--bd-warn);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .warning-inner {
+    background: var(--bg-warn);
+    padding: 12px 18px;
+    font-size: 0.9rem;
+    color: var(--tx-warn);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card {
+    animation: fadeUp 0.4s ease both;
+  }
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.12s; }
+  .card:nth-child(3) { animation-delay: 0.19s; }
+  .card:nth-child(4) { animation-delay: 0.26s; }
+
+  .section-card {
+    animation: fadeUp 0.35s ease both;
+  }
+  .section-card:nth-child(1) { animation-delay: 0.10s; }
+  .section-card:nth-child(2) { animation-delay: 0.18s; }
+  .section-card:nth-child(3) { animation-delay: 0.26s; }
+  .section-card:nth-child(4) { animation-delay: 0.34s; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════ MAIN PAGE ══════════════════════════ -->
+<div id="main-page">
+  <div class="header-bar">
+    <h1>🔧 EQUIPMENT SYSTEM</h1>
+  </div>
+
+  <p class="subtitle">เลือกเครื่องมือที่ต้องการดูข้อมูล</p>
+
+  <div class="cards-container" id="cards-container"></div>
+
+  <div class="footer">Equipment Information System &nbsp;•&nbsp; Lab Reference Tool</div>
+</div>
+
+<!-- ══════════════════════════ DETAIL PAGE ══════════════════════════ -->
+<div id="detail-page">
+  <div class="top-bar" id="top-bar">
+    <button class="back-btn" onclick="showMain()">← กลับ</button>
+    <span class="top-bar-title" id="top-bar-title"></span>
+  </div>
+  <div class="detail-body">
+    <div class="hero-section">
+      <div class="hero-img-wrap" id="hero-icon-wrap"><span id="hero-icon"></span></div>
+      <div class="hero-info">
+        <div class="hero-name" id="hero-name"></div>
+        <span class="type-badge" id="type-badge"></span>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="sections-wrap" id="sections-wrap"></div>
+    <div class="warning-strip" id="warning-strip">
+      <div class="warning-inner" id="warning-text"></div>
+    </div>
+    <div style="height:24px"></div>
+  </div>
+</div>
+
+<script>
+const equipment_data = {
+  "Multimeter": {
+    color: "#2563EB",
+    bg_soft: "#EFF6FF",
+    icon: "⚡",
+    type: "เครื่องมือวัดทางไฟฟ้า (Electrical Measuring Instrument)",
+    what: `มัลติมิเตอร์ (Multimeter) คือเครื่องมือวัดอิเล็กทรอนิกส์อเนกประสงค์ที่รวมฟังก์ชันการวัดหลายอย่างไว้ในเครื่องเดียว มี 2 ประเภทหลัก ได้แก่ แบบเข็ม (Analog Multimeter) และแบบตัวเลข (Digital Multimeter)`,
+    usage: `ใช้วัดปริมาณทางไฟฟ้าได้หลายชนิด ได้แก่\n  •  แรงดันไฟฟ้า (Voltage) ทั้ง DC และ AC\n  •  กระแสไฟฟ้า (Current / Ampere) ทั้ง DC และ AC\n  •  ความต้านทาน (Resistance / Ohm)\n  •  บางรุ่นวัดค่าความจุ (Capacitance), ความถี่ (Frequency) และทดสอบไดโอดได้`,
+    suitable: `เหมาะสำหรับงาน Lab ดังนี้\n  •  Lab ไฟฟ้าและอิเล็กทรอนิกส์พื้นฐาน\n  •  Lab วงจรไฟฟ้า (วัดแรงดัน, กระแส, ความต้านทานในวงจร)\n  •  งานซ่อมบำรุงและตรวจสอบอุปกรณ์ไฟฟ้า\n  •  งานตรวจสอบความต่อเนื่องของสาย (Continuity Test)`,
+    steps: `1.  ตรวจสอบสภาพเครื่องและสายวัด (โพรบ) ให้สมบูรณ์\n2.  เลือกโหมดการวัดให้ตรงกับสิ่งที่ต้องการ (V, A หรือ Ω)\n3.  เสียบสายวัดให้ถูกช่อง\n      สายสีดำ  →  ช่อง COM (ขั้วลบ)\n      สายสีแดง →  ช่อง V/Ω หรือ A (ขั้วบวก)\n4.  ตั้งย่านวัด (Range) ให้สูงกว่าค่าที่คาดว่าจะวัดได้ก่อน\n5.  แตะปลายโพรบกับจุดที่ต้องการวัดในวงจร\n6.  อ่านค่าที่แสดงบนหน้าจอหรือหน้าปัด\n7.  ปิดเครื่องหลังใช้งาน และเก็บสายโพรบให้เรียบร้อย`,
+    warning: "⚠️   ห้ามวัดความต้านทาน (Ω) ขณะวงจรมีไฟเลี้ยงอยู่ เพราะอาจทำให้มิเตอร์เสียหายได้"
+  },
+  "Luxmeter": {
+    color: "#B45309",
+    bg_soft: "#FFFBEB",
+    icon: "💡",
+    type: "เครื่องมือวัดความเข้มแสง (Light / Illuminance Meter)",
+    what: `ลักซ์มิเตอร์ (Luxmeter) หรือ Light Meter คือเครื่องมือวัดปริมาณความเข้มแสงสว่างในสภาพแวดล้อมที่กำหนด ทำงานโดยใช้เซนเซอร์รับแสง (Photo Electric Cell) แปลงพลังงานแสงเป็นสัญญาณไฟฟ้า แล้วประมวลผลออกเป็นตัวเลขบนหน้าจอ`,
+    usage: `ใช้วัดค่าความเข้มของแสง (Illuminance) มีหน่วยวัดเป็น\n  •  Lux (ลักซ์)          — แสงต่อพื้นที่ 1 ตารางเมตร\n  •  Foot Candle (FC)  — แสงต่อพื้นที่ 1 ตารางฟุต\n\nค่าอ้างอิงทั่วไป\n  •  แสงอาทิตย์กลางแจ้ง  ≈  100,000 Lux\n  •  สำนักงานทั่วไป        ≈  400 Lux\n  •  บ้านอยู่อาศัย           ≈  150 Lux`,
+    suitable: `เหมาะสำหรับงาน Lab ดังนี้\n  •  Lab ออปติกส์และแสง (วัดและวิเคราะห์ความเข้มแสง)\n  •  Lab ชีววิทยา / พืชศาสตร์ (แสงที่เหมาะกับการเจริญเติบโต)\n  •  งานตรวจสอบมาตรฐานแสงสว่างในสถานที่ทำงาน\n  •  งานออกแบบระบบแสงสว่างสำหรับอาคารและโรงงาน`,
+    steps: `1.  เปิดเครื่อง Luxmeter\n2.  ถอดฝาครอบเซนเซอร์รับแสงออก\n3.  วางเซนเซอร์บนพื้นผิวที่ต้องการวัด หรือถือให้ตรงกับระดับที่ใช้งาน\n4.  หันหน้าเซนเซอร์ขึ้นหาแหล่งกำเนิดแสง\n5.  รอให้ค่าบนหน้าจอนิ่ง จึงอ่านผล\n6.  เปรียบเทียบค่าที่วัดได้กับมาตรฐานที่กำหนด\n7.  ปิดเครื่องและสวมฝาครอบเซนเซอร์กลับ`,
+    warning: "⚠️   อย่าให้เงาของผู้วัดบังเซนเซอร์ขณะทำการวัด เพราะจะทำให้ค่าที่อ่านได้ต่ำกว่าความเป็นจริง"
+  },
+  "Pitot-static probe": {
+    color: "#065F46",
+    bg_soft: "#ECFDF5",
+    icon: "🌬️",
+    type: "เครื่องมือวัดความเร็วของของไหล (Flow Velocity Meter)",
+    what: `ท่อปิโตต์ (Pitot Tube) คืออุปกรณ์วัดการไหลที่มีลักษณะเป็นโพรบทรงกระบอก คิดค้นโดยวิศวกรชาวฝรั่งเศส Henri Pitot ในต้นศตวรรษที่ 18 ทำงานโดยอาศัยหลักการแปลงความดันเชิงความเร็ว (Velocity Head) เป็นความดันกระทบ (Impact Pressure) ณ จุดหยุดนิ่ง (Stagnation Point)`,
+    usage: `ใช้วัดความเร็วของของไหล (อากาศหรือแก๊ส) โดย\n  •  วัดความดันรวม (Total / Stagnation Pressure) ที่ปลายท่อด้านใน\n  •  วัดความดันสถิต (Static Pressure) จากรูด้านข้างของท่อ\n  •  นำผลต่างความดันทั้งสองคำนวณหาความเร็วการไหล\n\nสูตร :  v = √(2ΔP / ρ)\n          ΔP = ความดันรวม − ความดันสถิต,   ρ = ความหนาแน่นของของไหล`,
+    suitable: `เหมาะสำหรับงาน Lab ดังนี้\n  •  Lab กลศาสตร์ของไหล (Fluid Mechanics)\n  •  Lab อุโมงค์ลม (Wind Tunnel Experiment)\n  •  งานวิศวกรรมการบิน (วัดความเร็วอากาศยาน)\n  •  งานระบบ HVAC (ตรวจสอบอัตราการไหลของอากาศในท่อ)`,
+    steps: `1.  ติดตั้งหัววัดให้ปลายเปิดหันตรงเข้าหาทิศทางการไหลของของไหล\n2.  เชื่อมต่อกับเครื่องวัดความดันแตกต่าง (Differential Pressure Meter)\n3.  เปิดระบบให้ของไหลไหลผ่านในสภาวะที่ต้องการ\n4.  อ่านค่าความดันรวม (P_total) และความดันสถิต (P_static)\n5.  คำนวณความเร็วการไหลจากสูตร:  v = √(2ΔP / ρ)\n6.  บันทึกและวิเคราะห์ผลการทดลอง`,
+    warning: "⚠️   ต้องตั้งหัววัดให้ตรงทิศทางการไหลเสมอ มิฉะนั้นค่า ΔP จะคลาดเคลื่อนและผลที่คำนวณได้จะผิดพลาด"
+  },
+  "Multi Jet": {
+    color: "#6D28D9",
+    bg_soft: "#F5F3FF",
+    icon: "💧",
+    type: "มิเตอร์น้ำแบบหลายเจ็ท (Multi Jet Water Meter)",
+    what: `Multi Jet Water Meter คืออุปกรณ์วัดปริมาตรน้ำที่ไหลผ่านท่อ โดยใช้หลายรูพอร์ตรอบห้องภายในสร้างกระแสน้ำหลายสายพุ่งกระทบใบพัด (Impeller) ความเร็วหมุนของใบพัดสัมพันธ์โดยตรงกับอัตราการไหลของน้ำ มีความแม่นยำสูงโดยเฉพาะที่อัตราการไหลต่ำ นิยมใช้กับท่อขนาด 5/8" ถึง 2"`,
+    usage: `ใช้วัดและติดตามปริมาตรน้ำสะสมที่ไหลผ่านระบบท่อ\n  •  วัดการใช้น้ำในระบบประปาที่อยู่อาศัยและพาณิชย์\n  •  ตรวจสอบการรั่วไหลของน้ำในระบบ\n  •  ใช้ในการคิดค่าน้ำประปา (Billing)\n  •  ทดสอบสอบเทียบมิเตอร์น้ำ (Meter Calibration)`,
+    suitable: `เหมาะสำหรับงาน Lab ดังนี้\n  •  Lab กลศาสตร์ของไหล (Fluid Mechanics)\n  •  งานสอบเทียบและทดสอบมิเตอร์น้ำ (Water Meter Testing)\n  •  การศึกษาพฤติกรรมการไหลของน้ำในระบบท่อ\n  •  งานวิศวกรรมงานระบบ (MEP Engineering)`,
+    steps: `1.  ติดตั้งมิเตอร์ในแนวนอนตามทิศทางที่ลูกศรบนตัวเครื่องระบุ\n2.  ต่อท่อน้ำเข้า-ออกให้แน่นหนา ไม่มีการรั่วซึม\n3.  เปิดน้ำให้ไหลผ่านมิเตอร์อย่างช้าๆ เพื่อไล่ฟองอากาศ\n4.  สังเกตการหมุนของใบพัดผ่านกระจกด้านบน\n5.  อ่านค่าปริมาตรสะสมจากหน้าปัดหรือหน้าจอดิจิตอล\n6.  บันทึกค่าเพื่อเปรียบเทียบและวิเคราะห์อัตราการไหล`,
+    warning: "⚠️   ห้ามติดตั้งในแนวดิ่งหรือสวนทิศทางการไหล เพราะจะทำให้ใบพัดทำงานผิดปกติและอ่านค่าผิดพลาด"
+  }
+};
+
+const sectionMeta = [
+  { title: "🔍  เครื่องมือนี้คืออะไร", key: "what" },
+  { title: "📋  หน้าที่ / การใช้งาน",  key: "usage" },
+  { title: "🔬  เหมาะกับงาน Lab แบบไหน", key: "suitable" },
+  { title: "📝  วิธีการตรวจสอบ / ตรวจวัด", key: "steps" },
+];
+
+// Build main menu cards
+const container = document.getElementById('cards-container');
+for (const [name, data] of Object.entries(equipment_data)) {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="card-left-bar" style="background:${data.color}"></div>
+    <div class="card-icon-wrap" style="background:${data.bg_soft}">${data.icon}</div>
+    <div class="card-text">
+      <div class="card-name" style="color:${data.color}">${name}</div>
+      <div class="card-type">${data.type}</div>
+    </div>
+    <div class="card-arrow" style="color:${data.color}">›</div>
+  `;
+  card.onclick = () => showDetail(name);
+  container.appendChild(card);
+}
+
+function showDetail(name) {
+  const data = equipment_data[name];
+
+  document.getElementById('top-bar').style.background = data.color;
+  document.getElementById('top-bar-title').textContent = `${data.icon}   ${name}`;
+  document.getElementById('hero-icon-wrap').style.background = data.bg_soft;
+  document.getElementById('hero-icon').textContent = data.icon;
+  document.getElementById('hero-name').textContent = name;
+
+  const badge = document.getElementById('type-badge');
+  badge.textContent = data.type;
+  badge.style.background = data.bg_soft;
+  badge.style.color = data.color;
+
+  const wrap = document.getElementById('sections-wrap');
+  wrap.innerHTML = '';
+  for (const { title, key } of sectionMeta) {
+    const sec = document.createElement('div');
+    sec.className = 'section-card';
+    sec.innerHTML = `
+      <div class="section-accent-bar" style="background:${data.color}"></div>
+      <div class="section-content">
+        <div class="section-title">${title}</div>
+        <div class="section-body">${data[key]}</div>
+      </div>
+    `;
+    wrap.appendChild(sec);
+  }
+
+  document.getElementById('warning-text').textContent = data.warning;
+
+  document.getElementById('main-page').style.display = 'none';
+  document.getElementById('detail-page').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function showMain() {
+  document.getElementById('detail-page').style.display = 'none';
+  document.getElementById('main-page').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
